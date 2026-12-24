@@ -26,4 +26,3 @@ def health():
         revision=os.environ.get("K_REVISION", "local"),
         features=FEATURES,
     )
-```
