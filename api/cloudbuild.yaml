@@ -42,4 +42,3 @@ steps:
       - --project=${_DEV_PROJECT}
       - --region=${_REGION}
       - --to-latest
-```
