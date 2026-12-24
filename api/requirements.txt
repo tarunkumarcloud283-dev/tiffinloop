@@ -1,2 +1,2 @@
-Flask==31111111.*
+Flask==99.*
 gunicorn==27.*
