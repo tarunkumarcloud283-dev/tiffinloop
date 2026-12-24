@@ -1,26 +1,80 @@
 <!doctype html>
 <html lang="en">
 <head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
- <title>TiffinLoop</title>
- <link rel="stylesheet" href="/static/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TiffinLoop</title>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
- <header>
- <h1>TiffinLoop</h1>
- <p>Home-cooked lunch from neighbourhood chefs, delivered to your office
-in steel tiffins. We collect the empty box tomorrow.</p>
- </header>
- <main>
- <section id="menu-section">
- <h2>Today's menu</h2>
- <p id="menu-status">The kitchen is getting ready. The menu appears here
-soon.</p>
- <div id="menu" class="cards"></div>
- </section>
- <section id="order-section" hidden>
- <h2>Order lunch</h2>
- <form id="order-form">
- <label>Your name <input name="customer_name" required maxlength="60">
-</label>
+  <header>
+    <h1>TiffinLoop</h1>
+    <p>Home-cooked lunch from neighbourhood chefs, delivered to your office in steel tiffins. We collect the empty box tomorrow.</p>
+  </header>
+
+  <main>
+    <section id="menu-section">
+      <h2>Today's menu</h2>
+      <p id="menu-status">The kitchen is getting ready. The menu appears here soon.</p>
+      <div id="menu" class="cards"></div>
+    </section>
+
+    <section id="order-section" hidden>
+      <h2>Order lunch</h2>
+      <form id="order-form">
+        <label>Your name <input name="customer_name" required maxlength="60"></label>
+        <label>Phone <input name="phone" required inputmode="tel" pattern="[0-9+ ]{10,15}"></label>
+        <label>Office address <input name="office" required maxlength="120"></label>
+        <label>Dish <select name="dish_id" id="dish-select" required></select></label>
+        <label>Tiffins <input name="quantity" type="number" min="1" max="20" value="1" required></label>
+        <button type="submit">Place order</button>
+      </form>
+      <p id="order-result" class="result"></p>
+    </section>
+
+    <section id="pay-section" hidden>
+      <h2>Pay with UPI</h2>
+      <form id="pay-form">
+        <label>Order ID <input name="order_id" id="pay-order-id" required></label>
+        <label>UPI ID <input name="upi_id" required placeholder="yourname@okbank"></label>
+        <button type="submit">Pay</button>
+      </form>
+      <p class="hint">Testing tip: a UPI ID that starts with <code>fail</code> is declined.</p>
+      <p id="pay-result" class="result"></p>
+    </section>
+
+    <section id="track-section" hidden>
+      <h2>Track your order</h2>
+      <form id="track-form">
+        <label>Order ID <input name="order_id" id="track-order-id" required></label>
+        <button type="submit">Check status</button>
+      </form>
+      <p id="track-result" class="result"></p>
+    </section>
+
+    <section id="reviews-section" hidden>
+      <h2>Reviews</h2>
+      <div id="reviews"></div>
+      <form id="review-form">
+        <label>Your name <input name="name" required maxlength="40"></label>
+        <label>Dish <select name="dish_id" id="review-dish" required></select></label>
+        <label>Rating
+          <select name="rating">
+            <option value="5">5 – loved it</option>
+            <option value="4">4</option>
+            <option value="3">3</option>
+            <option value="2">2</option>
+            <option value="1">1 – not good</option>
+          </select>
+        </label>
+        <label>Comment <textarea name="comment" required maxlength="500" rows="3"></textarea></label>
+        <button type="submit">Post review</button>
+      </form>
+      <p id="review-result" class="result"></p>
+    </section>
+  </main>
+
+  <footer id="footer">TiffinLoop</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
