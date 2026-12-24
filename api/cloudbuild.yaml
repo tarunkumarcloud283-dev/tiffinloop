@@ -1,4 +1,3 @@
-```yaml
 # Builds the API image, stores it in Artifact Registry and deploys it to dev.
 # The build runs in the ops project ($PROJECT_ID). The trigger sets _DEV_PROJECT.
 substitutions:
