@@ -1,0 +1,46 @@
+```yaml
+# Builds the API image, stores it in Artifact Registry and deploys it to dev.
+# The build runs in the ops project ($PROJECT_ID). The trigger sets _DEV_PROJECT.
+substitutions:
+  _REGION: asia-south1
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+steps:
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --tag=${_REGION}-docker.pkg.dev/$PROJECT_ID/tiffin-images/api:$SHORT_SHA
+      - api
+
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/tiffin-images/api:$SHORT_SHA
+
+  - id: deploy-dev
+    name: gcr.io/google.com/cloudsdktool/google-cloud-cli:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - tiffin-api
+      - --project=${_DEV_PROJECT}
+      - --region=${_REGION}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/tiffin-images/api:$SHORT_SHA
+      - --quiet
+
+  - id: send-traffic-to-latest
+    name: gcr.io/google.com/cloudsdktool/google-cloud-cli:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - services
+      - update-traffic
+      - tiffin-api
+      - --project=${_DEV_PROJECT}
+      - --region=${_REGION}
+      - --to-latest
+```
