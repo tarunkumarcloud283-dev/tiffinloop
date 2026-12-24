@@ -4,13 +4,15 @@ import os
 from flask import Flask, jsonify, send_from_directory
 
 import menu
+import orders
 
 app = Flask(__name__, static_folder="static", static_url_path="/static")
 
 app.register_blueprint(menu.bp)
+app.register_blueprint(orders.bp)
 
 # The website shows a section only when its feature is listed here.
-FEATURES = ["menu"]
+FEATURES = ["menu", "orders"]
 
 
 @app.get("/")
