@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TiffinLoop for chefs</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>TiffinLoop for chefs</h1>
+    <p>Upload a photo of today's dish. Customers see it on the menu within a minute.</p>
+  </header>
+  <main>
+    <section>
+      <form id="photo-form">
+        <label>Chef token <input id="token" type="password" required autocomplete="off"></label>
+        <label>Dish <select name="dish_id" id="dish" required></select></label>
+        <label>Photo <input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+        <button type="submit">Upload photo</button>
+      </form>
+      <p id="result" class="result"></p>
+    </section>
+  </main>
+  <script>
+    const result = document.getElementById("result");
+
+    fetch("/api/menu")
+      .then((response) => response.json())
+      .then((menu) => {
+        for (const dish of menu.dishes) {
+          const option = document.createElement("option");
+          option.value = dish.id;
+          option.textContent = dish.name;
+          document.getElementById("dish").append(option);
+        }
+      });
+
+    document.getElementById("photo-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      result.classList.remove("error");
+      result.textContent = "Uploading…";
+      const response = await fetch("/api/chef/photos", {
+        method: "POST",
+        headers: { "X-Chef-Token": document.getElementById("token").value },
+        body: new FormData(event.target),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (response.ok) {
+        result.textContent = `Uploaded ${body.uploaded}. The thumbnail appears on the menu shortly.`;
+        event.target.reset();
+      } else {
+        result.textContent = body.error || `Upload failed (${response.status})`;
+        result.classList.add("error");
+      }
+    });
+  </script>
+</body>
+</html>
