@@ -1,4 +1,4 @@
-""""""TiffinLoop API: the web app that Cloud Run starts.""""""""
+"""TiffinLoop API: the web app that Cloud Run starts."""
 import os
 
 from flask import Flask, jsonify, send_from_directory
