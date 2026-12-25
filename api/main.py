@@ -5,14 +5,16 @@ from flask import Flask, jsonify, send_from_directory
 
 import menu
 import orders
+import payments
 
 app = Flask(__name__, static_folder="static", static_url_path="/static")
 
 app.register_blueprint(menu.bp)
 app.register_blueprint(orders.bp)
+app.register_blueprint(payments.bp)
 
 # The website shows a section only when its feature is listed here.
-FEATURES = ["menu", "orders"]
+FEATURES = ["menu", "orders", "payments"]
 
 
 @app.get("/")
