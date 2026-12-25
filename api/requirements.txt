@@ -3,3 +3,4 @@ gunicorn==27.*
 google-cloud-storage==3.*
 SQLAlchemy==2.*
 pg8000==1.*
+google-cloud-pubsub==2.*
