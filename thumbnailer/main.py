@@ -1,7 +1,7 @@
-"""Makes a small thumbnail for every photo a chef uploads.
+"""""Makes a small thumbnail for every photo a chef uploads.
 
 Eventarc calls this service each time a new object lands in the uploads bucket.
-"""
+"""""
 import io
 import json
 import os
