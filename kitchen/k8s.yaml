@@ -65,4 +65,4 @@ spec:
     - port: 80
       targetPort: 8080
   loadBalancerSourceRanges:
-    - YOUR_IP/32
+    - 49.207.236.40/32
