@@ -1,4 +1,4 @@
-# Builds the kitchen screen imaaaaaage and rolls it out to the dev GKE cluster.
+# Builds the kitchen screen image and rolls it out to the dev GKE cluster.
 # The build runs in the ops project ($PROJECT_ID). The trigger sets _DEV_PROJECT.
 substitutions:
   _REGION: asia-south1
