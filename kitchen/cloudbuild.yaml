@@ -1,0 +1,35 @@
+# Builds the kitchen screen image and rolls it out to the dev GKE cluster.
+# The build runs in the ops project ($PROJECT_ID). The trigger sets _DEV_PROJECT.
+substitutions:
+  _REGION: asia-south1
+  _CLUSTER: tiffin-kitchen
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+steps:
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --tag=${_REGION}-docker.pkg.dev/$PROJECT_ID/tiffin-images/kitchen:$SHORT_SHA
+      - kitchen
+
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/tiffin-images/kitchen:$SHORT_SHA
+
+  - id: deploy-dev
+    name: gcr.io/cloud-builders/kubectl
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        set -euo pipefail
+        sed -e "s|IMAGE_PLACEHOLDER|${_REGION}-docker.pkg.dev/$PROJECT_ID/tiffin-images/kitchen:$SHORT_SHA|" \
+            -e "s|PROJECT_PLACEHOLDER|${_DEV_PROJECT}|" \
+            kitchen/k8s.yaml > kitchen-rendered.yaml
+        gcloud container clusters get-credentials ${_CLUSTER} --region=${_REGION} --project=${_DEV_PROJECT}
+        kubectl apply -f kitchen-rendered.yaml
+        kubectl rollout status deployment/kitchen --namespace=kitchen --timeout=600s
