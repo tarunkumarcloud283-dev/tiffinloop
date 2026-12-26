@@ -1,4 +1,4 @@
-# The kitchen screen on GKE. The pipeline fills in IMAGE_PLACEHOLDER and PROJECT_PLACEHOLDER.
+# The kitchen screeen on GKE. The pipeline fills in IMAGE_PLACEHOLDER and PROJECT_PLACEHOLDER.
 # Before your first commit, replace YOUR_IP with your public IP address (search "what is my IP").
 apiVersion: v1
 kind: Namespace
