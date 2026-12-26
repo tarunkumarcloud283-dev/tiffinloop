@@ -1,0 +1,68 @@
+# The kitchen screen on GKE. The pipeline fills in IMAGE_PLACEHOLDER and PROJECT_PLACEHOLDER.
+# Before your first commit, replace YOUR_IP with your public IP address (search "what is my IP").
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kitchen
+---
+# Workload Identity: IAM grants go to this Kubernetes service account. It needs no key.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kitchen
+  namespace: kitchen
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kitchen
+  namespace: kitchen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kitchen
+  template:
+    metadata:
+      labels:
+        app: kitchen
+    spec:
+      serviceAccountName: kitchen
+      containers:
+        - name: kitchen
+          image: IMAGE_PLACEHOLDER
+          ports:
+            - containerPort: 8080
+          env:
+            - name: KITCHEN_SUBSCRIPTION
+              value: projects/PROJECT_PLACEHOLDER/subscriptions/kitchen-orders
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kitchen
+  namespace: kitchen
+spec:
+  type: LoadBalancer
+  selector:
+    app: kitchen
+  ports:
+    - port: 80
+      targetPort: 8080
+  loadBalancerSourceRanges:
+    - YOUR_IP/32
