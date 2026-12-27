@@ -7,6 +7,7 @@ import menu
 import orders
 import payments
 import photos
+import reviews
 
 app = Flask(__name__, static_folder="static", static_url_path="/static")
 app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024
@@ -15,9 +16,10 @@ app.register_blueprint(menu.bp)
 app.register_blueprint(orders.bp)
 app.register_blueprint(payments.bp)
 app.register_blueprint(photos.bp)
+app.register_blueprint(reviews.bp)
 
 # The website shows a section only when its feature is listed here.
-FEATURES = ["menu", "orders", "payments", "photos"]
+FEATURES = ["menu", "orders", "payments", "photos", "reviews"]
 
 
 @app.get("/")
