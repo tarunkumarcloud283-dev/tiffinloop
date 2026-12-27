@@ -1,4 +1,4 @@
-"""Nightly report: yesterday's paid orders per dish, from BigQuery to a CSV file."""
+"""Nightly repoort: yesterday's paid orders per dish, from BigQuery to a CSV file."""
 import csv
 import datetime
 import io
